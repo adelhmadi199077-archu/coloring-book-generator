@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مولّد كتب التلوين</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">إصدار مبدئي قابل للطباعة</p>
+      <h1>مولّد كتب التلوين</h1>
+    </header>
+
+    <section class="controls" aria-label="إعدادات الكتاب">
+      <label>
+        اسم الكتاب
+        <input id="title" value="مغامرات الحيوانات" maxlength="50">
+      </label>
+      <label>
+        الفئة العمرية
+        <select id="age">
+          <option value="3-5">3–5 سنوات</option>
+          <option value="6-8" selected>6–8 سنوات</option>
+          <option value="9-12">9–12 سنة</option>
+        </select>
+      </label>
+      <label>
+        الموضوع
+        <select id="theme">
+          <option value="animals">حيوانات</option>
+          <option value="letters">حروف وأرقام</option>
+          <option value="nature">طبيعة</option>
+        </select>
+      </label>
+      <label>
+        عدد الصفحات
+        <input id="count" type="number" min="1" max="20" value="8">
+      </label>
+      <button id="generate" type="button">إنشاء الصفحات</button>
+      <button id="downloadAll" type="button" class="secondary">تنزيل ملفات SVG</button>
+      <button id="print" type="button" class="secondary">طباعة / حفظ PDF</button>
+    </section>
+
+    <section id="pages" class="pages" aria-live="polite"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
