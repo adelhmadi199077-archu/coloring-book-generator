@@ -3,48 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>مولّد كتب التلوين</title>
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="أنشئ كتاب تلوين عربيًا قابلًا للطباعة، واختر الموضوع والعمر وعدد الصفحات.">
+  <title>وَرَق | صانع كتب التلوين</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app">
-    <header>
-      <p class="eyebrow">إصدار مبدئي قابل للطباعة</p>
-      <h1>مولّد كتب التلوين</h1>
-    </header>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ورق، الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">و</span>
+      <span>وَرَق</span>
+    </a>
+    <span class="topbar-note">كتب تلوين تصنعها بنفسك</span>
+    <label class="language-picker">
+      <span class="visually-hidden" id="language-label">لغة الموقع</span>
+      <select id="language" aria-labelledby="language-label">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="tr">Türkçe</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ur">اردو</option>
+      </select>
+    </label>
+  </header>
 
-    <section class="controls" aria-label="إعدادات الكتاب">
-      <label>
-        اسم الكتاب
-        <input id="title" value="مغامرات الحيوانات" maxlength="50">
-      </label>
-      <label>
-        الفئة العمرية
-        <select id="age">
-          <option value="3-5">3–5 سنوات</option>
-          <option value="6-8" selected>6–8 سنوات</option>
-          <option value="9-12">9–12 سنة</option>
-        </select>
-      </label>
-      <label>
-        الموضوع
-        <select id="theme">
-          <option value="animals">حيوانات</option>
-          <option value="letters">حروف وأرقام</option>
-          <option value="nature">طبيعة</option>
-        </select>
-      </label>
-      <label>
-        عدد الصفحات
-        <input id="count" type="number" min="1" max="20" value="8">
-      </label>
-      <button id="generate" type="button">إنشاء الصفحات</button>
-      <button id="downloadAll" type="button" class="secondary">تنزيل ملفات SVG</button>
-      <button id="print" type="button" class="secondary">طباعة / حفظ PDF</button>
+  <main class="app">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span class="sparkle" aria-hidden="true">✦</span> مساحة صغيرة للإبداع</p>
+        <h1>حوّل فكرتك إلى<br><span>كتاب تلوين جميل</span></h1>
+        <p class="intro-copy">اختر موضوعًا وعمرًا مناسبًا، وشاهد صفحاتك تتكوّن أمامك. جاهز للطباعة أو الرفع إلى Canva.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <span class="art-sun"></span>
+        <span class="art-flower">✿</span>
+        <span class="art-star">✳</span>
+        <span class="art-leaf">❧</span>
+      </div>
     </section>
 
-    <section id="pages" class="pages" aria-live="polite"></section>
+    <section class="builder" aria-labelledby="builder-title">
+      <div class="builder-heading">
+        <div>
+          <p class="section-kicker">الخطوة الأولى</p>
+          <h2 id="builder-title">خصّص كتابك</h2>
+        </div>
+        <span class="free-pill"><span aria-hidden="true">✓</span> مجاني</span>
+      </div>
+
+      <div class="form-grid">
+        <label class="field field-wide">
+          <span>عنوان الكتاب</span>
+          <input id="title" type="text" value="مغامرات الحيوانات" maxlength="50" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>الموضوع</span>
+          <select id="theme">
+            <option value="animals">عالم الحيوانات</option>
+            <option value="nature">الطبيعة والزهور</option>
+            <option value="letters">الحروف العربية</option>
+            <option value="shapes">أشكال وأنماط</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>العمر المناسب</span>
+          <select id="age">
+            <option value="3-5">٣–٥ سنوات · أشكال بسيطة</option>
+            <option value="6-8" selected>٦–٨ سنوات · تفاصيل متوسطة</option>
+            <option value="9-12">٩–١٢ سنة · تفاصيل أكثر</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>عدد صفحات التلوين</span>
+          <select id="count">
+            <option value="5">٥ صفحات</option>
+            <option value="8" selected>٨ صفحات</option>
+            <option value="12">١٢ صفحة</option>
+            <option value="16">١٦ صفحة</option>
+            <option value="20">٢٠ صفحة</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>حجم الصفحة</span>
+          <select id="paper">
+            <option value="a4" selected>A4 · الأكثر شيوعًا</option>
+            <option value="letter">Letter · أمريكي</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="cover-option">
+        <input id="includeCover" type="checkbox" checked>
+        <span class="checkmark" aria-hidden="true"></span>
+        <span><strong>أضف غلافًا للكتاب</strong><small>غلاف بعنوان كتابك، بالإضافة إلى صفحات التلوين</small></span>
+      </label>
+
+      <div class="actions">
+        <button id="generate" class="button button-primary" type="button"><span aria-hidden="true">✦</span> أنشئ كتابي</button>
+        <button id="print" class="button button-light" type="button"><span aria-hidden="true">▤</span> حفظ الكتاب PDF</button>
+      </div>
+      <p class="privacy-note"><span aria-hidden="true">⌑</span> يعمل مباشرة في متصفحك؛ لا تسجيل دخول ولا مفتاح API.</p>
+    </section>
+
+    <section class="preview-section" aria-labelledby="preview-title">
+      <div class="preview-heading">
+        <div>
+          <p class="section-kicker">الخطوة الثانية</p>
+          <h2 id="preview-title">معاينة كتابك</h2>
+        </div>
+        <span id="pageCount" class="page-count" aria-live="polite"></span>
+      </div>
+      <div id="pages" class="pages" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-mark" aria-hidden="true">و</span>
+      <p>صمّم، اطبع، وأضف لمستك الخاصة.</p>
+      <small>الرسومات زخارف متجهية أصلية وبسيطة، قابلة للتلوين.</small>
+    </footer>
   </main>
   <script src="app.js"></script>
 </body>
