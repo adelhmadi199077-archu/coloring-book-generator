@@ -171,6 +171,88 @@ const locales = {
 };
 let activeLanguage = "ar";
 let activeLocale = locales.ar;
+const storyTemplates = {
+  ar: [
+    "بدأت الرحلة عند غروب الشمس، وسار الأصدقاء نحو مغامرة جديدة.",
+    "وقفوا عند النهر وساعدوا كل صغير يحتاج إلى مساعدة.",
+    "اكتشفوا زهرة نادرة كانت تتلألأ بألوان قوس قزح.",
+    "تسلقوا التلة معًا، ولم يتركوا أحدًا خلفهم.",
+    "وجدوا ممرًا سريًا يقود إلى حديقة مليئة بالأضواء.",
+    "تعلموا أن الشجاعة تبدأ بخطوة صغيرة.",
+    "شاركوا ما وجدوه وابتسموا لنجاح الفريق.",
+    "عادوا إلى البيت محملين بذكريات لن تنسى."
+  ],
+  en: [
+    "The journey began at sunset, and the friends walked toward a new adventure.",
+    "At the river, they helped every little friend who needed support.",
+    "They discovered a rare flower shining with rainbow colors.",
+    "They climbed the hill together and never left anyone behind.",
+    "They found a secret path leading to a garden full of lights.",
+    "They learned that courage begins with one small step.",
+    "They shared what they found and celebrated their teamwork.",
+    "They returned home with memories they would never forget."
+  ],
+  es: [
+    "El viaje comenzó al atardecer y los amigos siguieron hacia una nueva aventura.",
+    "Junto al río ayudaron a todos los amigos que necesitaban apoyo.",
+    "Descubrieron una flor rara que brillaba con colores del arcoíris.",
+    "Subieron juntos la colina y nadie se quedó atrás.",
+    "Encontraron un camino secreto hacia un jardín lleno de luces.",
+    "Aprendieron que la valentía comienza con un pequeño paso.",
+    "Compartieron lo descubierto y celebraron su trabajo en equipo.",
+    "Regresaron a casa con recuerdos inolvidables."
+  ],
+  fr: [
+    "Le voyage commença au coucher du soleil vers une nouvelle aventure.",
+    "Au bord de la rivière, ils aidèrent tous ceux qui avaient besoin d'aide.",
+    "Ils découvrirent une fleur rare aux couleurs de l'arc-en-ciel.",
+    "Ils gravirent ensemble la colline sans abandonner personne.",
+    "Ils trouvèrent un chemin secret menant à un jardin lumineux.",
+    "Ils apprirent que le courage commence par un petit pas.",
+    "Ils partageèrent leur découverte et célébrèrent leur équipe.",
+    "Ils rentrèrent chez eux avec des souvenirs inoubliables."
+  ],
+  de: [
+    "Die Reise begann bei Sonnenuntergang, und die Freunde gingen auf ein neues Abenteuer zu.",
+    "Am Fluss halfen sie jedem kleinen Freund, der Unterstützung brauchte.",
+    "Sie fanden eine seltene Blume mit Regenbogenfarben.",
+    "Gemeinsam stiegen sie den Hügel hinauf und ließen niemanden zurück.",
+    "Sie fanden einen geheimen Weg zu einem Garten voller Licht.",
+    "Sie lernten, dass Mut mit einem kleinen Schritt beginnt.",
+    "Sie teilten ihre Entdeckung und feierten als Team.",
+    "Sie kehrten mit unvergesslichen Erinnerungen nach Hause zurück."
+  ],
+  tr: [
+    "Yolculuk gün batımında başladı ve arkadaşlar yeni bir maceraya yöneldi.",
+    "Nehirde yardıma ihtiyacı olan herkese yardım ettiler.",
+    "Gökkuşağı renkleriyle parlayan nadir bir çiçek buldular.",
+    "Tepeyi birlikte çıktılar ve kimseyi geride bırakmadılar.",
+    "Işıklarla dolu bir bahçeye çıkan gizli bir yol buldular.",
+    "Cesaretin küçük bir adımla başladığını öğrendiler.",
+    "Bulgularını paylaşıp takımın başarısını kutladılar.",
+    "Unutulmaz anılarla evlerine döndüler."
+  ],
+  hi: [
+    "सूर्यास्त के समय यात्रा शुरू हुई और दोस्त नई खोज की ओर चले।",
+    "नदी पर उन्होंने मदद चाहने वाले सभी छोटे दोस्तों की सहायता की।",
+    "उन्हें इंद्रधनुषी रंगों में चमकता एक दुर्लभ फूल मिला।",
+    "उन्होंने मिलकर पहाड़ी चढ़ी और किसी को पीछे नहीं छोड़ा।",
+    "उन्हें रोशनी से भरे बगीचे तक जाने का गुप्त रास्ता मिला।",
+    "उन्होंने सीखा कि साहस एक छोटे कदम से शुरू होता है।",
+    "उन्होंने अपनी खोज साझा की और टीम की जीत मनाई।",
+    "वे अनगिनत यादें लेकर घर लौटे।"
+  ],
+  ur: [
+    "سفر غروب آفتاب کے وقت شروع ہوا اور دوست نئی مہم کی طرف گئے۔",
+    "دریا کے کنارے انہوں نے مدد مانگنے والے ہر دوست کی ہمت افزائی کی۔",
+    "انہوں نے ایک نایاب پھول دیکھا جو قوس قزح کے رنگوں سے چمک رہا تھا۔",
+    "سب نے مل کر پہاڑی چڑھی اور کسی کو پیچھے نہ چھوڑا۔",
+    "انہوں نے روشنی سے بھرے باغ تک جانے والا خفیہ راستہ پایا۔",
+    "انہوں نے سیکھا کہ ہمت ایک چھوٹے قدم سے شروع ہوتی ہے۔",
+    "سب نے اپنی خوشی تقسیم کی اور کامیابی کا جشن منایا۔",
+    "وہ ناقابل فراموش یادوں کے ساتھ گھر واپس آئے۔"
+  ]
+};
 const writingSystems = {
   ar: alphabet,
   en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""),
@@ -253,7 +335,7 @@ function themeLabel(theme, index) {
   return activeLocale.shapes[index % activeLocale.shapes.length];
 }
 
-function svgPage({ title, theme, index, age, paper, cover = false }) {
+function svgPage({ title, theme, index, age, paper, cover = false, story = false }) {
   const width = paper === "letter" ? 215.9 : 210;
   const height = paper === "letter" ? 279.4 : 297;
   const label = cover ? activeLocale.coverLabel : themeLabel(theme, index);
@@ -264,6 +346,24 @@ function svgPage({ title, theme, index, age, paper, cover = false }) {
   const titleSize = title.length > 28 ? 8 : title.length > 18 ? 9 : 11;
   const centerY = cover ? 128 : 120;
   const labelText = cover ? activeLocale.coverTitle : label;
+  const storyText = story && !cover
+    ? (storyTemplates[activeLanguage] || storyTemplates.en)[index % 8]
+    : "";
+  let storyMarkup = "";
+  if (storyText) {
+    const words = storyText.split(/\s+/);
+    const lines = [""];
+    for (const word of words) {
+      const lineIndex = lines.length - 1;
+      if ((lines[lineIndex] + " " + word).trim().length <= 42 || lines.length === 2) {
+        lines[lineIndex] = (lines[lineIndex] + " " + word).trim();
+      } else {
+        lines.push(word);
+      }
+    }
+    storyMarkup = `<text x="${width / 2}" y="${height - 48}" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.5" fill="#626c63">${lines.slice(0, 2).map((line, lineIndex) => `<tspan x="${width / 2}" dy="${lineIndex === 0 ? 0 : 7}">${escapeXml(line)}</tspan>`).join("")}</text>`;
+  }
+  const pageNumberY = storyText ? height - 24 : height - 30;
   const content = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(labelText)}">
     <rect width="${width}" height="${height}" fill="#fff"/>
     <rect x="10" y="10" width="${width - 20}" height="${height - 20}" rx="5" fill="none" stroke="${cover ? "#8cab7d" : "#222"}" stroke-width="1.2"/>
@@ -271,7 +371,7 @@ function svgPage({ title, theme, index, age, paper, cover = false }) {
     <text x="${width / 2}" y="35" text-anchor="middle" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="${titleSize}" font-weight="600" fill="${cover ? "#2e694d" : "#222"}">${escapeXml(title)}</text>
     <g transform="translate(${width / 2 - 78.75} ${centerY - 41.25}) scale(.75)" fill="${cover ? "none" : "white"}" stroke="${cover ? "none" : "#222"}" stroke-width="${age === "3-5" ? 5 : age === "9-12" ? 2.8 : 3.8}" stroke-linecap="round" stroke-linejoin="round">${art}</g>
     <text x="${width / 2}" y="${height - 57}" text-anchor="middle" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="12" font-weight="600" fill="${cover ? "#b8643b" : "#222"}">${escapeXml(labelText)}</text>
-    ${cover ? `<text x="${width / 2}" y="${height - 42}" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#6e7c68">${escapeXml(activeLocale.tagline)}</text>` : `<text x="${width / 2}" y="${height - 30}" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#777">${index + 1}</text>`}
+    ${cover ? `<text x="${width / 2}" y="${height - 42}" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#6e7c68">${escapeXml(activeLocale.tagline)}</text>` : `${storyMarkup}<text x="${width / 2}" y="${pageNumberY}" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#777">${index + 1}</text>`}
   </svg>`;
   return { label, content };
 }
@@ -284,6 +384,7 @@ function saveSettings() {
     count: document.querySelector("#count").value,
     paper: document.querySelector("#paper").value,
     cover: document.querySelector("#includeCover").checked,
+    story: document.querySelector("#includeStory").checked,
     language: document.querySelector("#language").value
   };
   localStorage.setItem("waraq-settings", JSON.stringify(settings));
@@ -297,6 +398,7 @@ function restoreSettings() {
       if (saved[key] !== undefined) document.querySelector(`#${id}`).value = saved[key];
     }
     if (saved.cover !== undefined) document.querySelector("#includeCover").checked = saved.cover;
+    if (saved.story !== undefined) document.querySelector("#includeStory").checked = saved.story;
   } catch (error) {
     localStorage.removeItem("waraq-settings");
   }
@@ -333,6 +435,10 @@ function applyLocale() {
   });
   document.querySelector(".cover-option strong").textContent = t.cover;
   document.querySelector(".cover-option small").textContent = t.coverDesc;
+  document.querySelector("#includeStory").closest(".cover-option").querySelector("strong").textContent =
+    ({ ar: "أضف قصة قصيرة", en: "Add a short story", es: "Añadir una historia corta", fr: "Ajouter une courte histoire", de: "Eine kurze Geschichte hinzufügen", tr: "Kısa hikaye ekle", hi: "एक छोटी कहानी जोड़ें", ur: "مختصر کہانی شامل کریں" })[activeLanguage];
+  document.querySelector("#includeStory").closest(".cover-option").querySelector("small").textContent =
+    ({ ar: "نص قصير متتابع يظهر أسفل كل صفحة تلوين", en: "Short linked text appears below each coloring page", es: "Texto breve vinculado debajo de cada página", fr: "Un texte court apparaît sous chaque page", de: "Kurzer Text unter jeder Malvorlage", tr: "Her boyama sayfasının altında kısa metin", hi: "हर रंग भरने वाले पन्ने के नीचे छोटी कहानी", ur: "ہر رنگ بھرنے والے صفحے کے نیچے مختصر کہانی" })[activeLanguage];
   document.querySelector("#generate").innerHTML = `<span aria-hidden="true">✦</span> ${t.create}`;
   document.querySelector("#print").innerHTML = `<span aria-hidden="true">▤</span> ${t.print}`;
   document.querySelector(".privacy-note").innerHTML = `<span aria-hidden="true">⌑</span> ${t.privacy}`;
@@ -354,10 +460,11 @@ function generate() {
   const count = Number(document.querySelector("#count").value);
   const title = document.querySelector("#title").value.trim() || activeLocale.defaultTitle;
   const includeCover = document.querySelector("#includeCover").checked;
+  const includeStory = document.querySelector("#includeStory").checked;
   const bookPages = [];
-  if (includeCover) bookPages.push(svgPage({ title, theme, index: 0, age, paper, cover: true }));
+  if (includeCover) bookPages.push(svgPage({ title, theme, index: 0, age, paper, cover: true, story: includeStory }));
   for (let index = 0; index < count; index += 1) {
-    bookPages.push(svgPage({ title, theme, index, age, paper }));
+    bookPages.push(svgPage({ title, theme, index, age, paper, story: includeStory }));
   }
   const pages = document.querySelector("#pages");
   pages.innerHTML = bookPages.map((page, index) => `
@@ -397,7 +504,7 @@ document.querySelector("#pages").addEventListener("click", event => {
   const svg = document.querySelectorAll(".page svg")[Number(button.dataset.page)];
   download(`waraq-page-${Number(button.dataset.page) + 1}.svg`, svg.outerHTML);
 });
-for (const input of document.querySelectorAll("#title, #theme, #age, #count, #paper, #includeCover")) {
+for (const input of document.querySelectorAll("#title, #theme, #age, #count, #paper, #includeCover, #includeStory")) {
   input.addEventListener("change", generate);
 }
 window.addEventListener("afterprint", () => document.body.classList.remove("print-letter"));
