@@ -263,17 +263,6 @@ const writingSystems = {
   hi: Array.from("अआइईउऊऋएऐओऔकखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह"),
   ur: Array.from("ابتثجحخدذرزسشصضطظعغفقكلمنوهی")
 };
-const dialogueTemplates = {
-  ar: ["لولو: أين سنذهب؟", "السندباد: إلى المغامرة التالية!", "لولو: هل نستطيع أن نساعد؟", "الرفيق: بالطبع، نعمل معًا!", "لولو: هذه زهرة جميلة.", "الرفيق: لنحافظ عليها!", "لولو: نجحنا!", "الرفيق: كان يومًا رائعًا!"],
-  en: ["Lulu: Where should we go?", "Friend: On to our next adventure!", "Lulu: Can we help?", "Friend: Yes, we work together!", "Lulu: What a beautiful flower!", "Friend: Let's protect it!", "Lulu: We did it!", "Friend: That was a wonderful day!"],
-  es: ["Lulu: ¿Adónde vamos?", "Amigo: ¡A nuestra próxima aventura!", "Lulu: ¿Podemos ayudar?", "Amigo: ¡Sí, juntos!", "Lulu: ¡Qué flor tan bonita!", "Amigo: ¡Cuidémosla!", "Lulu: ¡Lo logramos!", "Amigo: ¡Qué día tan bueno!"],
-  fr: ["Lulu : Où allons-nous ?", "Ami : Vers la prochaine aventure !", "Lulu : Pouvons-nous aider ?", "Ami : Oui, ensemble !", "Lulu : Quelle belle fleur !", "Ami : Protégons-la !", "Lulu : Nous avons réussi !", "Ami : Quelle belle journée !"],
-  de: ["Lulu: Wohin gehen wir?", "Freund: Auf ins nächste Abenteuer!", "Lulu: Können wir helfen?", "Freund: Ja, gemeinsam!", "Lulu: Was für eine schöne Blume!", "Freund: Beschützen wir sie!", "Lulu: Geschafft!", "Freund: Was für ein schöner Tag!"],
-  tr: ["Lulu: Nereye gidiyoruz?", "Arkadaş: Yeni maceraya!", "Lulu: Yardım edebilir miyiz?", "Arkadaş: Elbette, birlikte!", "Lulu: Ne güzel bir çiçek!", "Arkadaş: Onu koruyalım!", "Lulu: Başardık!", "Arkadaş: Harika bir gündü!"],
-  hi: ["लुलू: हम कहाँ जाएँ?", "दोस्त: नई यात्रा की ओर!", "लुलू: क्या हम मदद कर सकते हैं?", "दोस्त: हाँ, साथ मिलकर!", "लुलू: कितना सुंदर फूल!", "दोस्त: इसे बचाएँ!", "लुलू: हमने कर दिखाया!", "दोस्त: कितना अच्छा दिन रहा!"],
-  ur: ["لولو: ہم کہاں جائیں؟", "دوست: نئی مہم کی طرف!", "لولو: کیا ہم مدد کر سکتے ہیں؟", "دوست: ہاں، مل کر!", "لولو: کتنا خوبصورت پھول!", "دوست: اسے محفوظ رکھیں!", "لولو: ہم کامیاب ہوئے!", "دوست: کیا خوب دن تھا!"]
-};
-
 const animalArt = [
   `<circle cx="105" cy="112" r="52"/><path d="M66 74 53 53 83 63M144 74l13-21-30 10M78 96q10-10 20 0M112 96q10-10 20 0M97 116q8 8 16 0M105 116v12q-13 12-25 3m25-3q13 12 25 3"/><path d="M66 117 44 108m23 21-25 2m127-24-22 10m-1 18 25 2"/>`,
   `<path d="M61 91 56 60q20 3 34 22 15-12 30 0 14-19 34-22l-5 34q12 11 8 32-6 34-52 36-45-2-52-36-4-20 8-35Z"/><path d="M77 106q9-8 17 0m22 0q9-8 17 0m-26 12q-9 10 0 13 9-3 0-13Zm0 13q-2 14-18 17m18-17q2 14 18 17"/>`,
@@ -374,11 +363,9 @@ function svgPage({ title, theme, index, age, paper, cover = false, story = false
     storyMarkup = `<text x="${width / 2}" y="${height - 48}" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.5" fill="#626c63">${lines.slice(0, 2).map((line, lineIndex) => `<tspan x="${width / 2}" dy="${lineIndex === 0 ? 0 : 7}">${escapeXml(line)}</tspan>`).join("")}</text>`;
   }
   let dialogueMarkup = "";
-  if (!cover) {
+  if (!cover && dialogue.trim()) {
     const customDialogues = dialogue.split("|").map(text => text.trim()).filter(Boolean);
-    const text = customDialogues.length
-      ? customDialogues[index % customDialogues.length]
-      : (dialogueTemplates[activeLanguage] || dialogueTemplates.en)[index % 8];
+    const text = customDialogues[index % customDialogues.length];
     const words = text.split(/\s+/);
     const lines = [""];
     for (const word of words) {
@@ -470,14 +457,14 @@ function applyLocale() {
     option.textContent = `${new Intl.NumberFormat(activeLanguage).format(number)} ${t.countUnit}`;
   });
   const dialogueLabels = {
-    ar: ["الحوار أو الطلب الخاص", "مثال: الأسد يقول للقطة: أين نذهب؟ | القطة تقول: إلى الغابة!"],
-    en: ["Custom dialogue or request", "Example: Lion: Where are we going? | Cat: To the forest!"],
-    es: ["Diálogo o solicitud personalizada", "Ejemplo: León: ¿Adónde vamos? | Gato: ¡Al bosque!"],
-    fr: ["Dialogue ou demande personnalisée", "Exemple : Lion : Où allons-nous ? | Chat : Dans la forêt !"],
-    de: ["Eigener Dialog oder Wunsch", "Beispiel: Löwe: Wohin gehen wir? | Katze: In den Wald!"],
-    tr: ["Özel konuşma veya isteğin", "Örnek: Aslan: Nereye gidiyoruz? | Kedi: Ormana!"],
-    hi: ["कस्टम संवाद या अनुरोध", "उदाहरण: शेर: हम कहाँ जाएँ? | बिल्ली: जंगल में!"],
-    ur: ["اپنی گفتگو یا درخواست", "مثال: شیر: ہم کہاں جائیں؟ | بلی: جنگل کی طرف!"]
+    ar: ["حوار اختياري", "مثال: الأسد: أين نذهب؟ | القطة: إلى الغابة! (اتركه فارغًا للقصة فقط)"],
+    en: ["Optional dialogue", "Example: Lion: Where are we going? | Cat: To the forest! (leave empty for story only)"],
+    es: ["Diálogo opcional", "Ejemplo: León: ¿Adónde vamos? | Gato: ¡Al bosque! (déjalo vacío para solo la historia)"],
+    fr: ["Dialogue facultatif", "Exemple : Lion : Où allons-nous ? | Chat : Dans la forêt ! (laisser vide pour l'histoire seule)"],
+    de: ["Optionaler Dialog", "Beispiel: Löwe: Wohin gehen wir? | Katze: In den Wald! (leer lassen für nur die Geschichte)"],
+    tr: ["İsteğe bağlı diyalog", "Örnek: Aslan: Nereye gidiyoruz? | Kedi: Ormana! (yalnızca hikâye için boş bırakın)"],
+    hi: ["वैकल्पिक संवाद", "उदाहरण: शेर: हम कहाँ जाएँ? | बिल्ली: जंगल में! (केवल कहानी के लिए खाली छोड़ें)"],
+    ur: ["اختیاری گفتگو", "مثال: شیر: ہم کہاں جائیں؟ | بلی: جنگل کی طرف! (صرف کہانی کے لیے خالی چھوڑیں)"]
   };
   document.querySelector("#dialogue").closest(".field").querySelector(":scope > span").textContent = dialogueLabels[activeLanguage][0];
   document.querySelector("#dialogue").placeholder = dialogueLabels[activeLanguage][1];
