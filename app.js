@@ -263,6 +263,16 @@ const writingSystems = {
   hi: Array.from("अआइईउऊऋएऐओऔकखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह"),
   ur: Array.from("ابتثجحخدذرزسشصضطظعغفقكلمنوهی")
 };
+const dialogueTemplates = {
+  ar: ["لولو: أين سنذهب؟", "السندباد: إلى المغامرة التالية!", "لولو: هل نستطيع أن نساعد؟", "الرفيق: بالطبع، نعمل معًا!", "لولو: هذه زهرة جميلة.", "الرفيق: لنحافظ عليها!", "لولو: نجحنا!", "الرفيق: كان يومًا رائعًا!"],
+  en: ["Lulu: Where should we go?", "Friend: On to our next adventure!", "Lulu: Can we help?", "Friend: Yes, we work together!", "Lulu: What a beautiful flower!", "Friend: Let's protect it!", "Lulu: We did it!", "Friend: That was a wonderful day!"],
+  es: ["Lulu: ¿Adónde vamos?", "Amigo: ¡A nuestra próxima aventura!", "Lulu: ¿Podemos ayudar?", "Amigo: ¡Sí, juntos!", "Lulu: ¡Qué flor tan bonita!", "Amigo: ¡Cuidémosla!", "Lulu: ¡Lo logramos!", "Amigo: ¡Qué día tan bueno!"],
+  fr: ["Lulu : Où allons-nous ?", "Ami : Vers la prochaine aventure !", "Lulu : Pouvons-nous aider ?", "Ami : Oui, ensemble !", "Lulu : Quelle belle fleur !", "Ami : Protégons-la !", "Lulu : Nous avons réussi !", "Ami : Quelle belle journée !"],
+  de: ["Lulu: Wohin gehen wir?", "Freund: Auf ins nächste Abenteuer!", "Lulu: Können wir helfen?", "Freund: Ja, gemeinsam!", "Lulu: Was für eine schöne Blume!", "Freund: Beschützen wir sie!", "Lulu: Geschafft!", "Freund: Was für ein schöner Tag!"],
+  tr: ["Lulu: Nereye gidiyoruz?", "Arkadaş: Yeni maceraya!", "Lulu: Yardım edebilir miyiz?", "Arkadaş: Elbette, birlikte!", "Lulu: Ne güzel bir çiçek!", "Arkadaş: Onu koruyalım!", "Lulu: Başardık!", "Arkadaş: Harika bir gündü!"],
+  hi: ["लुलू: हम कहाँ जाएँ?", "दोस्त: नई यात्रा की ओर!", "लुलू: क्या हम मदद कर सकते हैं?", "दोस्त: हाँ, साथ मिलकर!", "लुलू: कितना सुंदर फूल!", "दोस्त: इसे बचाएँ!", "लुलू: हमने कर दिखाया!", "दोस्त: कितना अच्छा दिन रहा!"],
+  ur: ["لولو: ہم کہاں جائیں؟", "دوست: نئی مہم کی طرف!", "لولو: کیا ہم مدد کر سکتے ہیں؟", "دوست: ہاں، مل کر!", "لولو: کتنا خوبصورت پھول!", "دوست: اسے محفوظ رکھیں!", "لولو: ہم کامیاب ہوئے!", "دوست: کیا خوب دن تھا!"]
+};
 
 const animalArt = [
   `<circle cx="105" cy="112" r="52"/><path d="M66 74 53 53 83 63M144 74l13-21-30 10M78 96q10-10 20 0M112 96q10-10 20 0M97 116q8 8 16 0M105 116v12q-13 12-25 3m25-3q13 12 25 3"/><path d="M66 117 44 108m23 21-25 2m127-24-22 10m-1 18 25 2"/>`,
@@ -335,7 +345,7 @@ function themeLabel(theme, index) {
   return activeLocale.shapes[index % activeLocale.shapes.length];
 }
 
-function svgPage({ title, theme, index, age, paper, cover = false, story = false }) {
+function svgPage({ title, theme, index, age, paper, cover = false, story = false, dialogue = "" }) {
   const width = paper === "letter" ? 215.9 : 210;
   const height = paper === "letter" ? 279.4 : 297;
   const label = cover ? activeLocale.coverLabel : themeLabel(theme, index);
@@ -363,12 +373,37 @@ function svgPage({ title, theme, index, age, paper, cover = false, story = false
     }
     storyMarkup = `<text x="${width / 2}" y="${height - 48}" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.5" fill="#626c63">${lines.slice(0, 2).map((line, lineIndex) => `<tspan x="${width / 2}" dy="${lineIndex === 0 ? 0 : 7}">${escapeXml(line)}</tspan>`).join("")}</text>`;
   }
+  let dialogueMarkup = "";
+  if (!cover) {
+    const customDialogues = dialogue.split("|").map(text => text.trim()).filter(Boolean);
+    const text = customDialogues.length
+      ? customDialogues[index % customDialogues.length]
+      : (dialogueTemplates[activeLanguage] || dialogueTemplates.en)[index % 8];
+    const words = text.split(/\s+/);
+    const lines = [""];
+    for (const word of words) {
+      const lineIndex = lines.length - 1;
+      if ((lines[lineIndex] + " " + word).trim().length <= 34) {
+        lines[lineIndex] = (lines[lineIndex] + " " + word).trim();
+      } else if (lines.length < 2) {
+        lines.push(word);
+      }
+    }
+    const bubbleWidth = 78;
+    const bubbleHeight = lines.length > 1 ? 24 : 18;
+    dialogueMarkup = `<g aria-label="${escapeXml(text)}">
+      <rect x="${width - bubbleWidth - 18}" y="58" width="${bubbleWidth}" height="${bubbleHeight}" rx="7" fill="#fff" stroke="#222" stroke-width="1"/>
+      <path d="M${width - 54} ${58 + bubbleHeight}l-7 8 13-8Z" fill="#fff" stroke="#222" stroke-width="1"/>
+      <text x="${width - bubbleWidth / 2 - 18}" y="${lines.length > 1 ? 68 : 70}" text-anchor="middle" font-family="Arial, sans-serif" font-size="5.2" fill="#222">${lines.slice(0, 2).map((line, lineIndex) => `<tspan x="${width - bubbleWidth / 2 - 18}" dy="${lineIndex === 0 ? 0 : 6.5}">${escapeXml(line)}</tspan>`).join("")}</text>
+    </g>`;
+  }
   const pageNumberY = storyText ? height - 24 : height - 30;
   const content = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(labelText)}">
     <rect width="${width}" height="${height}" fill="#fff"/>
     <rect x="10" y="10" width="${width - 20}" height="${height - 20}" rx="5" fill="none" stroke="${cover ? "#8cab7d" : "#222"}" stroke-width="1.2"/>
     <path d="M17 25h8m${width - 50} 0h8M17 ${height - 25}h8m${width - 50} 0h8" stroke="${cover ? "#d69a58" : "#222"}" stroke-width="1.4" stroke-linecap="round"/>
     <text x="${width / 2}" y="35" text-anchor="middle" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="${titleSize}" font-weight="600" fill="${cover ? "#2e694d" : "#222"}">${escapeXml(title)}</text>
+    ${dialogueMarkup}
     <g transform="translate(${width / 2 - 78.75} ${centerY - 41.25}) scale(.75)" fill="${cover ? "none" : "white"}" stroke="${cover ? "none" : "#222"}" stroke-width="${age === "3-5" ? 5 : age === "9-12" ? 2.8 : 3.8}" stroke-linecap="round" stroke-linejoin="round">${art}</g>
     <text x="${width / 2}" y="${height - 57}" text-anchor="middle" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="12" font-weight="600" fill="${cover ? "#b8643b" : "#222"}">${escapeXml(labelText)}</text>
     ${cover ? `<text x="${width / 2}" y="${height - 42}" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#6e7c68">${escapeXml(activeLocale.tagline)}</text>` : `${storyMarkup}<text x="${width / 2}" y="${pageNumberY}" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#777">${index + 1}</text>`}
@@ -385,6 +420,7 @@ function saveSettings() {
     paper: document.querySelector("#paper").value,
     cover: document.querySelector("#includeCover").checked,
     story: document.querySelector("#includeStory").checked,
+    dialogue: document.querySelector("#dialogue").value,
     language: document.querySelector("#language").value
   };
   localStorage.setItem("waraq-settings", JSON.stringify(settings));
@@ -394,7 +430,7 @@ function restoreSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem("waraq-settings") || "null");
     if (!saved) return;
-    for (const [id, key] of [["title", "title"], ["theme", "theme"], ["age", "age"], ["count", "count"], ["paper", "paper"], ["language", "language"]]) {
+    for (const [id, key] of [["title", "title"], ["theme", "theme"], ["age", "age"], ["count", "count"], ["paper", "paper"], ["dialogue", "dialogue"], ["language", "language"]]) {
       if (saved[key] !== undefined) document.querySelector(`#${id}`).value = saved[key];
     }
     if (saved.cover !== undefined) document.querySelector("#includeCover").checked = saved.cover;
@@ -433,6 +469,18 @@ function applyLocale() {
     const number = Number(option.value);
     option.textContent = `${new Intl.NumberFormat(activeLanguage).format(number)} ${t.countUnit}`;
   });
+  const dialogueLabels = {
+    ar: ["الحوار أو الطلب الخاص", "مثال: الأسد يقول للقطة: أين نذهب؟ | القطة تقول: إلى الغابة!"],
+    en: ["Custom dialogue or request", "Example: Lion: Where are we going? | Cat: To the forest!"],
+    es: ["Diálogo o solicitud personalizada", "Ejemplo: León: ¿Adónde vamos? | Gato: ¡Al bosque!"],
+    fr: ["Dialogue ou demande personnalisée", "Exemple : Lion : Où allons-nous ? | Chat : Dans la forêt !"],
+    de: ["Eigener Dialog oder Wunsch", "Beispiel: Löwe: Wohin gehen wir? | Katze: In den Wald!"],
+    tr: ["Özel konuşma veya isteğin", "Örnek: Aslan: Nereye gidiyoruz? | Kedi: Ormana!"],
+    hi: ["कस्टम संवाद या अनुरोध", "उदाहरण: शेर: हम कहाँ जाएँ? | बिल्ली: जंगल में!"],
+    ur: ["اپنی گفتگو یا درخواست", "مثال: شیر: ہم کہاں جائیں؟ | بلی: جنگل کی طرف!"]
+  };
+  document.querySelector("#dialogue").closest(".field").querySelector(":scope > span").textContent = dialogueLabels[activeLanguage][0];
+  document.querySelector("#dialogue").placeholder = dialogueLabels[activeLanguage][1];
   document.querySelector(".cover-option strong").textContent = t.cover;
   document.querySelector(".cover-option small").textContent = t.coverDesc;
   document.querySelector("#includeStory").closest(".cover-option").querySelector("strong").textContent =
@@ -461,10 +509,11 @@ function generate() {
   const title = document.querySelector("#title").value.trim() || activeLocale.defaultTitle;
   const includeCover = document.querySelector("#includeCover").checked;
   const includeStory = document.querySelector("#includeStory").checked;
+  const dialogue = document.querySelector("#dialogue").value.trim();
   const bookPages = [];
-  if (includeCover) bookPages.push(svgPage({ title, theme, index: 0, age, paper, cover: true, story: includeStory }));
+  if (includeCover) bookPages.push(svgPage({ title, theme, index: 0, age, paper, cover: true, story: includeStory, dialogue }));
   for (let index = 0; index < count; index += 1) {
-    bookPages.push(svgPage({ title, theme, index, age, paper, story: includeStory }));
+    bookPages.push(svgPage({ title, theme, index, age, paper, story: includeStory, dialogue }));
   }
   const pages = document.querySelector("#pages");
   pages.innerHTML = bookPages.map((page, index) => `
@@ -504,7 +553,7 @@ document.querySelector("#pages").addEventListener("click", event => {
   const svg = document.querySelectorAll(".page svg")[Number(button.dataset.page)];
   download(`waraq-page-${Number(button.dataset.page) + 1}.svg`, svg.outerHTML);
 });
-for (const input of document.querySelectorAll("#title, #theme, #age, #count, #paper, #includeCover, #includeStory")) {
+for (const input of document.querySelectorAll("#title, #theme, #age, #count, #paper, #dialogue, #includeCover, #includeStory")) {
   input.addEventListener("change", generate);
 }
 window.addEventListener("afterprint", () => document.body.classList.remove("print-letter"));
