@@ -259,19 +259,19 @@ function svgPage({ title, theme, index, age, paper, cover = false }) {
   const label = cover ? activeLocale.coverLabel : themeLabel(theme, index);
   const drawingAge = age;
   const art = cover
-    ? `<path d="M105 78q34 35 0 72-34-37 0-72Zm0 69q39-29 67 0-31 29-67 0Zm0 0q-39-29-67 0 31 29 67 0Z"/><circle cx="105" cy="147" r="10"/>`
+    ? `<path d="M105 151V108" fill="none" stroke="#4f8157" stroke-width="7" stroke-linecap="round"/><path d="M103 137q-29-2-34-24 25-2 36 16m2-8q26-3 31-23-23-2-33 15" fill="#87a96f" stroke="#4f8157" stroke-width="2.5"/><ellipse cx="105" cy="81" rx="10" ry="20" fill="#f3bd55" stroke="#c58b2f" stroke-width="2"/><ellipse cx="105" cy="81" rx="10" ry="20" transform="rotate(45 105 81)" fill="#ef9b72" stroke="#c96e50" stroke-width="2"/><ellipse cx="105" cy="81" rx="10" ry="20" transform="rotate(90 105 81)" fill="#f3bd55" stroke="#c58b2f" stroke-width="2"/><ellipse cx="105" cy="81" rx="10" ry="20" transform="rotate(135 105 81)" fill="#ef9b72" stroke="#c96e50" stroke-width="2"/><circle cx="105" cy="81" r="10" fill="#f7df83" stroke="#c58b2f" stroke-width="2"/>`
     : drawing(theme, index, drawingAge);
   const titleSize = title.length > 28 ? 8 : title.length > 18 ? 9 : 11;
   const centerY = cover ? 128 : 120;
   const labelText = cover ? activeLocale.coverTitle : label;
   const content = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(labelText)}">
     <rect width="${width}" height="${height}" fill="#fff"/>
-    <rect x="10" y="10" width="${width - 20}" height="${height - 20}" rx="5" fill="none" stroke="#222" stroke-width="1.2"/>
-    <path d="M17 25h8m${width - 50} 0h8M17 ${height - 25}h8m${width - 50} 0h8" stroke="#222" stroke-width="1.4" stroke-linecap="round"/>
-    <text x="${width / 2}" y="35" text-anchor="middle" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="${titleSize}" font-weight="600" fill="#222">${escapeXml(title)}</text>
-    <g transform="translate(${width / 2 - 78.75} ${centerY - 41.25}) scale(.75)" fill="white" stroke="#222" stroke-width="${age === "3-5" ? 5 : age === "9-12" ? 2.8 : 3.8}" stroke-linecap="round" stroke-linejoin="round">${art}</g>
-    <text x="${width / 2}" y="${height - 57}" text-anchor="middle" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="12" font-weight="600" fill="#222">${escapeXml(labelText)}</text>
-    ${cover ? `<text x="${width / 2}" y="${height - 42}" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#555">${escapeXml(activeLocale.tagline)}</text>` : `<text x="${width / 2}" y="${height - 30}" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#777">${index + 1}</text>`}
+    <rect x="10" y="10" width="${width - 20}" height="${height - 20}" rx="5" fill="none" stroke="${cover ? "#8cab7d" : "#222"}" stroke-width="1.2"/>
+    <path d="M17 25h8m${width - 50} 0h8M17 ${height - 25}h8m${width - 50} 0h8" stroke="${cover ? "#d69a58" : "#222"}" stroke-width="1.4" stroke-linecap="round"/>
+    <text x="${width / 2}" y="35" text-anchor="middle" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="${titleSize}" font-weight="600" fill="${cover ? "#2e694d" : "#222"}">${escapeXml(title)}</text>
+    <g transform="translate(${width / 2 - 78.75} ${centerY - 41.25}) scale(.75)" fill="${cover ? "none" : "white"}" stroke="${cover ? "none" : "#222"}" stroke-width="${age === "3-5" ? 5 : age === "9-12" ? 2.8 : 3.8}" stroke-linecap="round" stroke-linejoin="round">${art}</g>
+    <text x="${width / 2}" y="${height - 57}" text-anchor="middle" font-family="Noto Sans Arabic, Arial, sans-serif" font-size="12" font-weight="600" fill="${cover ? "#b8643b" : "#222"}">${escapeXml(labelText)}</text>
+    ${cover ? `<text x="${width / 2}" y="${height - 42}" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#6e7c68">${escapeXml(activeLocale.tagline)}</text>` : `<text x="${width / 2}" y="${height - 30}" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#777">${index + 1}</text>`}
   </svg>`;
   return { label, content };
 }
